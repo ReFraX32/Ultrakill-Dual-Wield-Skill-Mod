@@ -1,6 +1,6 @@
 # Ultrakill Dual Wield Mod Project Configuration
 
-This document specifies the configuration settings for the Ultrakill Dual Wield Mod project.
+This document specifies the build configuration for the Ultrakill Dual Wield Mod project.
 
 ## .NET Framework Version
 
@@ -8,73 +8,23 @@ This document specifies the configuration settings for the Ultrakill Dual Wield 
 
 ## Output Type
 
-- **Output Type**: Class Library
-
-## Project Template
-
-- **Template Used**: C# Console App (.NET Framework)
+- **Output Type**: Class Library (`Dual Wield Skill.dll`)
 
 ## References
 
-The project includes the following references:
-
-1. **Assembly-CSharp.dll**
-   - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\Assembly-CSharp.dll`
-
-2. **BepInEx.dll**
-   - **Hint Path**: `..\BepInEx\core\BepInEx.dll`
-
-3. **System.dll**
-
-4. **System.Core.dll**
-
-5. **System.Xml.Linq.dll**
-
-6. **System.Data.DataSetExtensions.dll**
-
-7. **Microsoft.CSharp.dll**
-
-8. **System.Data.dll**
-
-9. **System.Net.Http.dll**
-
-10. **System.Xml.dll**
-
-11. **UnityEngine.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.dll`
-
-12. **UnityEngine.CoreModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.CoreModule.dll`
-
-13. **UnityEngine.InputLegacyModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.InputLegacyModule.dll`
-
-14. **UnityEngine.InputModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.InputModule.dll`
-
-15. **UnityEngine.TextRenderingModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.TextRenderingModule.dll`
-
-16. **UnityEngine.UI.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.UI.dll`
-
-17. **UnityEngine.UIModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.UIModule.dll`
-
-18. **Configgy.dll**
-    - **Hint Path**: `..\plugins\Configgy.dll`
-
-19. **UnityEngine.ImageConversionModule.dll**
-    - **Hint Path**: `..\..\..\Program Files\Steam\steamapps\common\ULTRAKILL\ULTRAKILL_Data\Managed\UnityEngine.ImageConversionModule.dll`
-
-20. **0Harmony.dll**
-   - **Hint Path**: `..\BepInEx\core\0Harmony.dll`
+- **0Harmony.dll** (from `BepInEx/core`)
+- **BepInEx.dll** (from `BepInEx/core`)
+- **PluginConfigurator.dll** (from `BepInEx/plugins/EternalsTeam-PluginConfigurator/PluginConfigurator`)
+- **PluginConfiguratorComponents.dll** (from `BepInEx/plugins/EternalsTeam-PluginConfigurator/PluginConfigurator`)
+- **Assembly-CSharp.dll** (from `ULTRAKILL_Data/Managed`)
+- **Unity.TextMeshPro.dll** (from `ULTRAKILL_Data/Managed`)
+- **UnityEngine.dll** and required Unity modules (from `ULTRAKILL_Data/Managed`)
 
 ## Project Files
 
-- **Compile Include**:
-  - `DualWieldSkill.cs`
-  - `Properties\AssemblyInfo.cs`
-
-- **None Include**:
-  - `App.config`
+- `DualWieldConfig.cs` — Plugin Configurator definitions, enums, and dynamic visibility
+- `DualWieldHud.cs` — Slim vertical left-side HUD & Alt HUD readouts
+- `DualWieldSkill.cs` — Core mod plugin, skill mechanics, legacy HUD, and Harmony patches
+- `Properties\AssemblyInfo.cs` — Assembly metadata
+- `Assets\Dual Wield Skill Icon.png`, `Assets\Dual Wield Skill Icon Inactive.png`, & `Assets\Dual Wield Skill Icon New.png` — Embedded resources
+- `Assets\Dual Wield Skill Icon New.svg` — Editable vector source for the new HUD icon

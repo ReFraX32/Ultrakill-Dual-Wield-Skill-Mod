@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Dual Wield Pistols - Crisp vector trace matching the original Dual Wield Skill Icon -->
+  <!-- Pure white on transparent background so the HUD tints it dynamically by state color -->
+  <g fill="#FFFFFF">
+    <!-- Left Pistol (mirrored on the right) -->
+    <g id="left-pistol">
+      <!-- Top sight / tip -->
+      <rect x="84" y="30" width="20" height="12"/>
+      <!-- Muzzle lip -->
+      <rect x="63" y="42" width="53" height="11"/>
+      <!-- Main vertical barrel -->
+      <rect x="63" y="53" width="41" height="108"/>
+      <!-- Trigger guard top bridge -->
+      <rect x="42" y="161" width="62" height="11"/>
+      <!-- Trigger guard outer wall & inner frame (hollow center) -->
+      <rect x="30" y="172" width="10" height="22"/>
+      <rect x="63" y="172" width="41" height="11"/>
+      <!-- Trigger curve -->
+      <rect x="51" y="183" width="53" height="11"/>
+      <!-- Grip -->
+      <rect x="9" y="194" width="95" height="21"/>
+      <!-- Grip base / heel -->
+      <rect x="9" y="215" width="107" height="11"/>
+    </g>
+
+    <!-- Right Pistol (exact horizontal mirror of left pistol) -->
+    <g id="right-pistol" transform="translate(256,0) scale(-1,1)">
+      <rect x="84" y="30" width="20" height="12"/>
+      <rect x="63" y="42" width="53" height="11"/>
+      <rect x="63" y="53" width="41" height="108"/>
+      <rect x="42" y="161" width="62" height="11"/>
+      <rect x="30" y="172" width="10" height="22"/>
+      <rect x="63" y="172" width="41" height="11"/>
+      <rect x="51" y="183" width="53" height="11"/>
+      <rect x="9" y="194" width="95" height="21"/>
+      <rect x="9" y="215" width="107" height="11"/>
+    </g>
+  </g>
+</svg>

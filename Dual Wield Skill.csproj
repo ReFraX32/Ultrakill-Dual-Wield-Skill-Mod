@@ -34,22 +34,31 @@
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
+    <UltrakillDir Condition=" '$(UltrakillDir)' == '' ">$(ULTRAKILL_DIR)</UltrakillDir>
+    <UltrakillDir Condition=" '$(UltrakillDir)' == '' And Exists('D:\SteamLibrary\steamapps\common\ULTRAKILL') ">D:\SteamLibrary\steamapps\common\ULTRAKILL</UltrakillDir>
+    <UltrakillDir Condition=" '$(UltrakillDir)' == '' ">C:\Program Files (x86)\Steam\steamapps\common\ULTRAKILL</UltrakillDir>
+    <BepInExDir Condition=" '$(BepInExDir)' == '' ">$(BEPINEX_DIR)</BepInExDir>
+    <BepInExDir Condition=" '$(BepInExDir)' == '' ">$(APPDATA)\Thunderstore Mod Manager\DataFolder\ULTRAKILL\profiles\Default\BepInEx</BepInExDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>..\Dependencies\0Harmony.dll</HintPath>
+      <HintPath>$(BepInExDir)\core\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\Dependencies\Assembly-CSharp.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\Assembly-CSharp.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="BepInEx">
-      <HintPath>..\Dependencies\BepInEx.dll</HintPath>
+      <HintPath>$(BepInExDir)\core\BepInEx.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Configgy">
-      <HintPath>..\Dependencies\Configgy.dll</HintPath>
+    <Reference Include="PluginConfigurator">
+      <HintPath>$(BepInExDir)\plugins\EternalsTeam-PluginConfigurator\PluginConfigurator\PluginConfigurator.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PluginConfiguratorComponents">
+      <HintPath>$(BepInExDir)\plugins\EternalsTeam-PluginConfigurator\PluginConfigurator\PluginConfiguratorComponents.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="System" />
@@ -60,41 +69,47 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine">
-      <HintPath>..\Dependencies\UnityEngine.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>..\Dependencies\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.ImageConversionModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\Dependencies\UnityEngine.ImageConversionModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.InputLegacyModule">
-      <HintPath>..\Dependencies\UnityEngine.InputLegacyModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.InputModule">
-      <HintPath>..\Dependencies\UnityEngine.InputModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.InputModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">
-      <HintPath>..\Dependencies\UnityEngine.TextRenderingModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.UI">
-      <HintPath>..\Dependencies\UnityEngine.UI.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.UI.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="UnityEngine.UIModule">
-      <HintPath>..\Dependencies\UnityEngine.UIModule.dll</HintPath>
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.UIModule.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DualWieldConfig.cs" />
+    <Compile Include="DualWieldHud.cs" />
     <Compile Include="DualWieldSkill.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -104,6 +119,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets/Dual Wield Skill Icon.png" />
     <EmbeddedResource Include="Assets/Dual Wield Skill Icon Inactive.png" />
+    <EmbeddedResource Include="Assets/Dual Wield Skill Icon New.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
